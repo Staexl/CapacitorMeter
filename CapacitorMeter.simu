@@ -1,0 +1,143 @@
+<!DOCTYPE SimulIDE>
+<circuit version="1.0" type="simulide_0.4" stepSize="1000000" stepsPS="1000000" NLsteps="100000" maxNLsteps="1000000" >
+
+    <!-- Arduino UNO – loads CapacitorMeter.ino sketch directly -->
+    <item type="Arduino Uno" id="ArduinoUno-1"
+          x="-200" y="-100"
+          Pos="-200,-100"
+          label="Arduino UNO"
+          labelx="-16" labely="-80"
+          program="CapacitorMeter.ino"
+          mhz="16" autLoad="1" />
+
+    <!-- 10 kΩ Charge Resistor  (D13 → junction node) -->
+    <item type="Resistor" id="Resistor-1"
+          x="100" y="-200"
+          rot="90"
+          Pos="100,-200"
+          label="R1 10k"
+          labelx="8" labely="-16"
+          resist="10000" />
+
+    <!-- 220 Ω Discharge Resistor  (D11 → junction node) -->
+    <item type="Resistor" id="Resistor-2"
+          x="100" y="-100"
+          rot="90"
+          Pos="100,-100"
+          label="R2 220R"
+          labelx="8" labely="-16"
+          resist="220" />
+
+    <!-- Capacitor Under Test  (junction → GND) -->
+    <item type="Capacitor" id="Capacitor-1"
+          x="240" y="-150"
+          Pos="240,-150"
+          label="C_TEST"
+          labelx="-24" labely="-24"
+          cap="1e-07" />
+
+    <!-- LCD 16×2  (HD44780 compatible) -->
+    <item type="LcdDisplay" id="LcdDisplay-1"
+          x="-200" y="160"
+          Pos="-200,160"
+          label="LCD 16x2"
+          labelx="-16" labely="-16"
+          rows="2" cols="16" />
+
+    <!-- Contrast Potentiometer for LCD V0 pin -->
+    <item type="Potentiometer" id="Potentiometer-1"
+          x="-380" y="180"
+          Pos="-380,180"
+          label="Contrast"
+          labelx="-16" labely="-24"
+          resist="10000" value="0.3" />
+
+    <!-- GND symbols -->
+    <item type="Ground" id="Ground-1"  x="240"  y="-60"  Pos="240,-60"  />
+    <item type="Ground" id="Ground-2"  x="-200" y="270"  Pos="-200,270" />
+    <item type="Ground" id="Ground-3"  x="-380" y="260"  Pos="-380,260" />
+
+    <!-- ══════════════════════════════════════════════════════
+         WIRES  (using correct SimulIDE 0.4 pin name format)
+         ══════════════════════════════════════════════════════ -->
+
+    <!-- D13 → R1 top pin -->
+    <item type="Wire" id="w1"
+          uid1="ArduinoUno-1" connector1="D13"
+          uid2="Resistor-1"   connector2="pin0" />
+
+    <!-- D11 → R2 top pin -->
+    <item type="Wire" id="w2"
+          uid1="ArduinoUno-1" connector1="D11"
+          uid2="Resistor-2"   connector2="pin0" />
+
+    <!-- R1 bottom → Capacitor top (A0 node) -->
+    <item type="Wire" id="w3"
+          uid1="Resistor-1"  connector1="pin1"
+          uid2="Capacitor-1" connector2="pin0" />
+
+    <!-- R2 bottom → Capacitor top (A0 node) -->
+    <item type="Wire" id="w4"
+          uid1="Resistor-2"  connector1="pin1"
+          uid2="Capacitor-1" connector2="pin0" />
+
+    <!-- A0 → Capacitor top (A0 node) -->
+    <item type="Wire" id="w5"
+          uid1="ArduinoUno-1" connector1="A0"
+          uid2="Capacitor-1"  connector2="pin0" />
+
+    <!-- Capacitor bottom → GND -->
+    <item type="Wire" id="w6"
+          uid1="Capacitor-1" connector1="pin1"
+          uid2="Ground-1"    connector2="pin0" />
+
+    <!-- ── LCD wiring ────────────────────────────────────── -->
+    <item type="Wire" id="w7"
+          uid1="ArduinoUno-1" connector1="D2"
+          uid2="LcdDisplay-1" connector2="RS" />
+
+    <item type="Wire" id="w8"
+          uid1="ArduinoUno-1" connector1="D3"
+          uid2="LcdDisplay-1" connector2="E" />
+
+    <item type="Wire" id="w9"
+          uid1="ArduinoUno-1" connector1="D4"
+          uid2="LcdDisplay-1" connector2="D4" />
+
+    <item type="Wire" id="w10"
+          uid1="ArduinoUno-1" connector1="D5"
+          uid2="LcdDisplay-1" connector2="D5" />
+
+    <item type="Wire" id="w11"
+          uid1="ArduinoUno-1" connector1="D6"
+          uid2="LcdDisplay-1" connector2="D6" />
+
+    <item type="Wire" id="w12"
+          uid1="ArduinoUno-1" connector1="D7"
+          uid2="LcdDisplay-1" connector2="D7" />
+
+    <!-- LCD VSS & RW → GND -->
+    <item type="Wire" id="w13"
+          uid1="LcdDisplay-1" connector1="VSS"
+          uid2="Ground-2"     connector2="pin0" />
+
+    <item type="Wire" id="w14"
+          uid1="LcdDisplay-1" connector1="RW"
+          uid2="Ground-2"     connector2="pin0" />
+
+    <!-- LCD VDD → Arduino 5V -->
+    <item type="Wire" id="w15"
+          uid1="LcdDisplay-1" connector1="VDD"
+          uid2="ArduinoUno-1" connector2="5V" />
+
+    <!-- Contrast pot wiper → LCD V0 -->
+    <item type="Wire" id="w16"
+          uid1="Potentiometer-1" connector1="pin2"
+          uid2="LcdDisplay-1"   connector2="V0" />
+
+    <!-- Contrast pot GND rail -->
+    <item type="Wire" id="w17"
+          uid1="Potentiometer-1" connector1="pin0"
+          uid2="Ground-3"        connector2="pin0" />
+
+</circuit>

@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE PROTEUS_DESIGN SYSTEM "DSN6XML.DTD">
+
+<OBJECT classid="DESIGN" id="{CAP-METER-001}" name="CapacitorMeter">
+
+  <CHILD classid="SCHEMATIC">
+
+    <CHILD classid="REVISION">
+      <ATTR name="RELEASE"    val="8.13 SP0" />
+      <ATTR name="TIMESTAMP"  val="20260507" />
+    </CHILD>
+
+    <!-- ══════════════════════════════════════════════════
+         ROOT SHEET
+         ══════════════════════════════════════════════════ -->
+    <CHILD classid="SHEET" id="1">
+      <ATTR name="PAPERSIZE"  val="A4L" />
+      <ATTR name="LANDSCAPE"  val="TRUE" />
+
+      <!-- ─────────────────────────────────────────────────
+           COMPONENT: Arduino UNO R3
+           Pin mapping in Proteus:
+             D13=PB5, D11=PB3, A0=PC0
+             D2=RS  D3=EN  D4-D7 = LCD data
+           ───────────────────────────────────────────────── -->
+      <CHILD classid="COMPONENT" id="U1">
+        <ATTR name="PART"      val="ARDUINO UNO R3" />
+        <ATTR name="LIB"       val="ARDUINO" />
+        <ATTR name="REFERENCE" val="U1" />
+        <ATTR name="X"         val="4500" />
+        <ATTR name="Y"         val="4500" />
+        <ATTR name="PROGRAM"   val="CapacitorMeter.hex" />
+        <ATTR name="CLOCK"     val="16000000" />
+      </CHILD>
+
+      <!-- ─────────────────────────────────────────────────
+           COMPONENT: LCD 16x2 (LM016L)
+           ───────────────────────────────────────────────── -->
+      <CHILD classid="COMPONENT" id="LCD1">
+        <ATTR name="PART"      val="LM016L" />
+        <ATTR name="LIB"       val="DISPLAY" />
+        <ATTR name="REFERENCE" val="LCD1" />
+        <ATTR name="X"         val="7500" />
+        <ATTR name="Y"         val="5500" />
+      </CHILD>
+
+      <!-- ─────────────────────────────────────────────────
+           COMPONENT: R1 = 10 kΩ  (Charge, D13 → A0)
+           ───────────────────────────────────────────────── -->
+      <CHILD classid="COMPONENT" id="R1">
+        <ATTR name="PART"      val="RES" />
+        <ATTR name="LIB"       val="DEVICE" />
+        <ATTR name="REFERENCE" val="R1" />
+        <ATTR name="VALUE"     val="10k" />
+        <ATTR name="X"         val="6200" />
+        <ATTR name="Y"         val="3800" />
+        <ATTR name="ROTATE"    val="0" />
+      </CHILD>
+
+      <!-- ─────────────────────────────────────────────────
+           COMPONENT: R2 = 220 Ω  (Discharge, D11 → A0)
+           ───────────────────────────────────────────────── -->
+      <CHILD classid="COMPONENT" id="R2">
+        <ATTR name="PART"      val="RES" />
+        <ATTR name="LIB"       val="DEVICE" />
+        <ATTR name="REFERENCE" val="R2" />
+        <ATTR name="VALUE"     val="220R" />
+        <ATTR name="X"         val="6200" />
+        <ATTR name="Y"         val="4200" />
+        <ATTR name="ROTATE"    val="0" />
+      </CHILD>
+
+      <!-- ─────────────────────────────────────────────────
+           COMPONENT: C_TEST = 100 nF  (test capacitor)
+           ───────────────────────────────────────────────── -->
+      <CHILD classid="COMPONENT" id="C1">
+        <ATTR name="PART"      val="CAP" />
+        <ATTR name="LIB"       val="DEVICE" />
+        <ATTR name="REFERENCE" val="C1" />
+        <ATTR name="VALUE"     val="100n" />
+        <ATTR name="X"         val="6900" />
+        <ATTR name="Y"         val="4000" />
+        <ATTR name="ROTATE"    val="90" />
+      </CHILD>
+
+      <!-- ─────────────────────────────────────────────────
+           COMPONENT: RV1 = 10 kΩ pot (LCD contrast)
+           ───────────────────────────────────────────────── -->
+      <CHILD classid="COMPONENT" id="RV1">
+        <ATTR name="PART"      val="POT-HG" />
+        <ATTR name="LIB"       val="ACTIVE" />
+        <ATTR name="REFERENCE" val="RV1" />
+        <ATTR name="VALUE"     val="10k" />
+        <ATTR name="X"         val="7000" />
+        <ATTR name="Y"         val="6500" />
+      </CHILD>
+
+      <!-- ─────────────────────────────────────────────────
+           COMPONENT: R3 = 220 Ω  (LCD backlight current)
+           ───────────────────────────────────────────────── -->
+      <CHILD classid="COMPONENT" id="R3">
+        <ATTR name="PART"      val="RES" />
+        <ATTR name="LIB"       val="DEVICE" />
+        <ATTR name="REFERENCE" val="R3" />
+        <ATTR name="VALUE"     val="220R" />
+        <ATTR name="X"         val="7500" />
+        <ATTR name="Y"         val="4700" />
+        <ATTR name="ROTATE"    val="0" />
+      </CHILD>
+
+      <!-- ══════════════════════════════════════════════════
+           POWER TERMINALS
+           ══════════════════════════════════════════════════ -->
+      <CHILD classid="POWER" id="PWR_VCC1">
+        <ATTR name="PART"  val="VCC" />
+        <ATTR name="X"     val="6900" />
+        <ATTR name="Y"     val="3300" />
+      </CHILD>
+
+      <CHILD classid="POWER" id="PWR_GND1">
+        <ATTR name="PART"  val="GND" />
+        <ATTR name="X"     val="6900" />
+        <ATTR name="Y"     val="4800" />
+      </CHILD>
+
+      <CHILD classid="POWER" id="PWR_GND2">
+        <ATTR name="PART"  val="GND" />
+        <ATTR name="X"     val="7500" />
+        <ATTR name="Y"     val="6300" />
+      </CHILD>
+
+      <CHILD classid="POWER" id="PWR_VCC2">
+        <ATTR name="PART"  val="VCC" />
+        <ATTR name="X"     val="7500" />
+        <ATTR name="Y"     val="4700" />
+      </CHILD>
+
+      <!-- ══════════════════════════════════════════════════
+           NETS  (wire connections)
+           ══════════════════════════════════════════════════ -->
+
+      <!-- NET: CHARGE  (D13 → R1) -->
+      <CHILD classid="NET" id="NET_CHARGE">
+        <ATTR name="NAME" val="CHARGE" />
+        <CHILD classid="CONN">
+          <ATTR name="PART" val="U1"  pin="D13" />
+          <ATTR name="PART" val="R1"  pin="1"   />
+        </CHILD>
+      </CHILD>
+
+      <!-- NET: DISCHARGE  (D11 → R2) -->
+      <CHILD classid="NET" id="NET_DISCHARGE">
+        <ATTR name="NAME" val="DISCHARGE" />
+        <CHILD classid="CONN">
+          <ATTR name="PART" val="U1"  pin="D11" />
+          <ATTR name="PART" val="R2"  pin="1"   />
+        </CHILD>
+      </CHILD>
+
+      <!-- NET: MEAS  (R1/2 junction → A0 → C1+) -->
+      <CHILD classid="NET" id="NET_MEAS">
+        <ATTR name="NAME" val="MEAS" />
+        <CHILD classid="CONN">
+          <ATTR name="PART" val="R1"  pin="2"  />
+          <ATTR name="PART" val="R2"  pin="2"  />
+          <ATTR name="PART" val="U1"  pin="A0" />
+          <ATTR name="PART" val="C1"  pin="1"  />
+        </CHILD>
+      </CHILD>
+
+      <!-- NET: GND1  (C1- → GND) -->
+      <CHILD classid="NET" id="NET_GND1">
+        <ATTR name="NAME" val="GND" />
+        <CHILD classid="CONN">
+          <ATTR name="PART" val="C1"       pin="2"   />
+          <ATTR name="PART" val="PWR_GND1" pin="1"   />
+        </CHILD>
+      </CHILD>
+
+      <!-- ── LCD data/control wiring ── -->
+
+      <!-- NET: LCD_RS  (D2 → LCD RS) -->
+      <CHILD classid="NET" id="NET_RS">
+        <ATTR name="NAME" val="LCD_RS" />
+        <CHILD classid="CONN">
+          <ATTR name="PART" val="U1"   pin="D2" />
+          <ATTR name="PART" val="LCD1" pin="RS" />
+        </CHILD>
+      </CHILD>
+
+      <!-- NET: LCD_RW  (GND → LCD RW) -->
+      <CHILD classid="NET" id="NET_RW">
+        <ATTR name="NAME" val="GND" />
+        <CHILD classid="CONN">
+          <ATTR name="PART" val="LCD1"     pin="RW"  />
+          <ATTR name="PART" val="PWR_GND2" pin="1"   />
+        </CHILD>
+      </CHILD>
+
+      <!-- NET: LCD_EN  (D3 → LCD E) -->
+      <CHILD classid="NET" id="NET_EN">
+        <ATTR name="NAME" val="LCD_EN" />
+        <CHILD classid="CONN">
+          <ATTR name="PART" val="U1"   pin="D3" />
+          <ATTR name="PART" val="LCD1" pin="E"  />
+        </CHILD>
+      </CHILD>
+
+      <!-- NET: LCD_D4  (D4 → LCD D4) -->
+      <CHILD classid="NET" id="NET_D4">
+        <ATTR name="NAME" val="LCD_D4" />
+        <CHILD classid="CONN">
+          <ATTR name="PART" val="U1"   pin="D4" />
+          <ATTR name="PART" val="LCD1" pin="D4" />
+        </CHILD>
+      </CHILD>
+
+      <!-- NET: LCD_D5  (D5 → LCD D5) -->
+      <CHILD classid="NET" id="NET_D5">
+        <ATTR name="NAME" val="LCD_D5" />
+        <CHILD classid="CONN">
+          <ATTR name="PART" val="U1"   pin="D5" />
+          <ATTR name="PART" val="LCD1" pin="D5" />
+        </CHILD>
+      </CHILD>
+
+      <!-- NET: LCD_D6  (D6 → LCD D6) -->
+      <CHILD classid="NET" id="NET_D6">
+        <ATTR name="NAME" val="LCD_D6" />
+        <CHILD classid="CONN">
+          <ATTR name="PART" val="U1"   pin="D6" />
+          <ATTR name="PART" val="LCD1" pin="D6" />
+        </CHILD>
+      </CHILD>
+
+      <!-- NET: LCD_D7  (D7 → LCD D7) -->
+      <CHILD classid="NET" id="NET_D7">
+        <ATTR name="NAME" val="LCD_D7" />
+        <CHILD classid="CONN">
+          <ATTR name="PART" val="U1"   pin="D7" />
+          <ATTR name="PART" val="LCD1" pin="D7" />
+        </CHILD>
+      </CHILD>
+
+      <!-- NET: LCD_VDD  (VCC → LCD VDD) -->
+      <CHILD classid="NET" id="NET_LCDVDD">
+        <ATTR name="NAME" val="VCC" />
+        <CHILD classid="CONN">
+          <ATTR name="PART" val="PWR_VCC2" pin="1"   />
+          <ATTR name="PART" val="LCD1"     pin="VDD" />
+        </CHILD>
+      </CHILD>
+
+      <!-- NET: LCD_VSS  (GND → LCD VSS) -->
+      <CHILD classid="NET" id="NET_LCDVSS">
+        <ATTR name="NAME" val="GND" />
+        <CHILD classid="CONN">
+          <ATTR name="PART" val="PWR_GND2" pin="1"   />
+          <ATTR name="PART" val="LCD1"     pin="VSS" />
+        </CHILD>
+      </CHILD>
+
+      <!-- NET: LCD_V0 (contrast: pot wiper → LCD VEE) -->
+      <CHILD classid="NET" id="NET_CONTRAST">
+        <ATTR name="NAME" val="LCD_V0" />
+        <CHILD classid="CONN">
+          <ATTR name="PART" val="RV1"  pin="W"   />
+          <ATTR name="PART" val="LCD1" pin="VEE" />
+        </CHILD>
+      </CHILD>
+
+      <!-- NET: Pot ends (VCC and GND) -->
+      <CHILD classid="NET" id="NET_POTVCC">
+        <ATTR name="NAME" val="VCC" />
+        <CHILD classid="CONN">
+          <ATTR name="PART" val="PWR_VCC1" pin="1"  />
+          <ATTR name="PART" val="RV1"      pin="1"  />
+        </CHILD>
+      </CHILD>
+
+      <CHILD classid="NET" id="NET_POTGND">
+        <ATTR name="NAME" val="GND" />
+        <CHILD classid="CONN">
+          <ATTR name="PART" val="PWR_GND2" pin="1"  />
+          <ATTR name="PART" val="RV1"      pin="2"  />
+        </CHILD>
+      </CHILD>
+
+      <!-- NET: Backlight (R3 → A pin of LCD) -->
+      <CHILD classid="NET" id="NET_BL">
+        <ATTR name="NAME" val="LCD_BL" />
+        <CHILD classid="CONN">
+          <ATTR name="PART" val="R3"   pin="2"  />
+          <ATTR name="PART" val="LCD1" pin="A"  />
+        </CHILD>
+      </CHILD>
+
+      <CHILD classid="NET" id="NET_BLGND">
+        <ATTR name="NAME" val="GND" />
+        <CHILD classid="CONN">
+          <ATTR name="PART" val="LCD1"     pin="K" />
+          <ATTR name="PART" val="PWR_GND2" pin="1" />
+        </CHILD>
+      </CHILD>
+
+      <CHILD classid="NET" id="NET_BLVCC">
+        <ATTR name="NAME" val="VCC" />
+        <CHILD classid="CONN">
+          <ATTR name="PART" val="PWR_VCC2" pin="1" />
+          <ATTR name="PART" val="R3"       pin="1" />
+        </CHILD>
+      </CHILD>
+
+    </CHILD>
+    <!-- end SHEET -->
+
+  </CHILD>
+  <!-- end SCHEMATIC -->
+
+</OBJECT>
